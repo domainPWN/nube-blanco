@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CRUD de Usuarios</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>Gestión de Usuarios</h1>
+      <p class="subtitle">CRUD con Node.js + Express + MySQL</p>
+    </header>
+
+    <main class="container">
+      <section class="card form-card">
+        <h2 id="formTitle">Nuevo usuario</h2>
+
+        <form id="userForm" autocomplete="off">
+          <input type="hidden" id="userId" />
+
+          <div class="field">
+            <label for="nombre">Nombre</label>
+            <input
+              type="text"
+              id="nombre"
+              name="nombre"
+              placeholder="Ej: Ana Muñoz"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="ejemplo@correo.com"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="edad">Edad</label>
+            <input
+              type="number"
+              id="edad"
+              name="edad"
+              min="1"
+              max="120"
+              placeholder="25"
+              required
+            />
+          </div>
+
+          <div class="actions">
+            <button type="submit" id="submitBtn" class="btn btn-primary">
+              Guardar
+            </button>
+            <button
+              type="button"
+              id="cancelBtn"
+              class="btn btn-ghost"
+              hidden
+            >
+              Cancelar edición
+            </button>
+          </div>
+
+          <p id="formMessage" class="message" role="status"></p>
+        </form>
+      </section>
+
+      <section class="card list-card">
+        <div class="list-header">
+          <h2>Usuarios registrados</h2>
+          <button id="reloadBtn" class="btn btn-ghost" type="button">
+            Recargar
+          </button>
+        </div>
+
+        <div class="table-wrapper">
+          <table id="usersTable">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Email</th>
+                <th>Edad</th>
+                <th>Creado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="usersTbody">
+              <tr>
+                <td colspan="6" class="empty">Cargando...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
